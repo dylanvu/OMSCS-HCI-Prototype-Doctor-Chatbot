@@ -1,4 +1,4 @@
-interface DoctorInformation {
+export interface DoctorInformation {
   picture: string;
   name: string;
   bio: string;
@@ -8,6 +8,7 @@ interface DoctorInformation {
   age: number;
   ethnicity: "Caucasian" | "African American" | "Hispanic" | "Asian";
   yearsOfExperience: number;
+  doctor_id: number;
 }
 
 const doctors: DoctorInformation[] = [
@@ -22,6 +23,7 @@ const doctors: DoctorInformation[] = [
     age: 38,
     ethnicity: "Caucasian",
     yearsOfExperience: 10,
+    doctor_id: 1,
   },
   {
     name: "Dr. Simu Liu",
@@ -33,6 +35,7 @@ const doctors: DoctorInformation[] = [
     age: 36,
     ethnicity: "Asian",
     yearsOfExperience: 2,
+    doctor_id: 2,
   },
   {
     picture: "/doctors/grey.jpg",
@@ -44,6 +47,7 @@ const doctors: DoctorInformation[] = [
     age: 38,
     ethnicity: "Caucasian",
     yearsOfExperience: 13,
+    doctor_id: 3,
   },
   {
     picture: "/doctors/yang.jpg",
@@ -55,6 +59,7 @@ const doctors: DoctorInformation[] = [
     age: 37,
     ethnicity: "Asian",
     yearsOfExperience: 12,
+    doctor_id: 4,
   },
   {
     picture: "/doctors/rihanna.png",
@@ -66,6 +71,7 @@ const doctors: DoctorInformation[] = [
     age: 37,
     ethnicity: "African American",
     yearsOfExperience: 7,
+    doctor_id: 5,
   },
   {
     picture: "/doctors/rodrigo.png",
@@ -77,6 +83,19 @@ const doctors: DoctorInformation[] = [
     age: 22,
     ethnicity: "Hispanic",
     yearsOfExperience: 1,
+    doctor_id: 6,
+  },
+  {
+    picture: "/doctors/harold.jpg",
+    name: "Dr. Harold Paine",
+    bio: "Dr. Harold Paine is an experienced family medicine physician with a comprehensive approach rooted in the belief that effective healthcare is built on patient education and preventative strategy. With 30 years of practice, Dr. Paine emphasizes long-term wellness. He is known for his calm, unwavering demeanor in complex situations, recognizing that every patient carries unseen burdens and prioritizing clear communication to bring comfort and confidence, even when facing challenging diagnoses. He works closely with families and individuals—from pediatrics to end-of-life care—to foster healthy habits and ensure all medical decisions are informed and shared.",
+    specialties: ["Family Medicine", "Pediatrics"],
+    degree: "MD - University of California, San Francisco",
+    gender: "male",
+    age: 65,
+    ethnicity: "Caucasian",
+    yearsOfExperience: 30,
+    doctor_id: 7,
   },
 ];
 
@@ -90,4 +109,8 @@ function convertDoctorToText(doctor: DoctorInformation) {
 
 export function getAllDoctorsText() {
   return doctors.map(convertDoctorToText).join("\n");
+}
+
+export function getDoctorById(doctor_id: number) {
+  return doctors.find((doctor) => doctor.doctor_id === doctor_id);
 }

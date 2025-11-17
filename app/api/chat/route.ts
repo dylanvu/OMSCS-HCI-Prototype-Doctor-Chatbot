@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import { NextRequest } from "next/server";
 
 import { getAllDoctorsText } from "@/app/doctors";
@@ -6,6 +6,22 @@ import { getAllDoctorsText } from "@/app/doctors";
 const ai = new GoogleGenAI({
   apiKey: process.env.GOOGLE_API_KEY,
 });
+
+const config = {
+  responseMimeType: "application/json",
+  responseSchema: {
+    type: Type.OBJECT,
+    required: ["message"],
+    properties: {
+      message: {
+        type: Type.STRING,
+      },
+      book: {
+        type: Type.NUMBER,
+      },
+    },
+  },
+};
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,7 +51,11 @@ Or one to just treat a certain type of disease or condition.
 
 When you deliver a recommendation, make sure to include the doctor's picture. Your response is parsed in markdown format, so for example:
 
-![Doctor X](/doctors/doctorx.png)`;
+![Doctor X](/doctors/doctorx.png)
+
+Put the message the user will see in the \`message\` field. It should be in markdown format.
+
+If the message you are delivering to the user includes a doctor as the best recommendation for the user, add the doctor's doctor_id to the book field of your response. Otherwise, do not include the book field.`;
 
     // Build full prompt (system + history + latest user question)
     let contents = `${systemPrompt}\n\n`;
@@ -54,6 +74,7 @@ When you deliver a recommendation, make sure to include the doctor's picture. Yo
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents,
+      config,
     });
 
     return new Response(JSON.stringify({ answer: response.text }), {
